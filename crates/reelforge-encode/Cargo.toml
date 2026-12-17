@@ -1,0 +1,21 @@
+[package]
+name = "reelforge-encode"
+description = "reelforge encoders: OpenH264, rav1e, ffmpeg pipe, behind one trait"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["openh264", "rav1e", "ffmpeg-pipe"]
+openh264 = ["dep:openh264"]
+rav1e = ["dep:rav1e"]
+ffmpeg-pipe = []
+
+[dependencies]
+reelforge-spec.workspace = true
+reelforge-raster.workspace = true
+image.workspace = true
+openh264 = { version = "0.9.9", optional = true }
+rav1e = { version = "0.8.1", default-features = false, features = ["threading", "asm"], optional = true }

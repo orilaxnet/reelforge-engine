@@ -1,0 +1,1 @@
+w 830 h 52 origin 2.00 7.00 size 48.000 lines 1

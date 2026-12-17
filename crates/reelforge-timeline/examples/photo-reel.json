@@ -1,0 +1,120 @@
+{
+  "schema_version": "0.1",
+  "canvas": { "w": 1080, "h": 1920, "fps": 30, "background": [0, 0, 0, 1] },
+  "output": { "video": { "encoder": "openh264", "bitrate": 6000000, "keyframe_interval": 2, "color": { "matrix": "bt601", "range": "limited" } } },
+  "fonts": [{ "family": "Archivo", "files": ["archivo"] }],
+  "assets": {
+    "photo-1": "photos/1.jpg",
+    "photo-2": "photos/2.jpg",
+    "photo-3": "photos/3.jpg",
+    "archivo": "fonts/Archivo.ttf"
+  },
+  "metadata": { "title": "reelforge example: a three-scene photo reel" },
+  "compositions": {
+    "caption-1": {
+      "size": [960, 240],
+      "duration": 4,
+      "layers": [
+        { "type": "shape", "shape": { "kind": "rect", "rect": [0, 0, 72, 8] }, "fill": { "solid": [0.86, 0.13, 0.15, 1] } },
+        {
+          "type": "text",
+          "transform": { "anchor": [0, 0], "position": [0, 28] },
+          "runs": [{ "text": "THE CHAIR THAT GREW" }],
+          "font": { "family": "Archivo", "weight": 800 },
+          "size": { "fit-width": { "max_w": 960, "min": 56, "max": 124 } },
+          "line_height": 1.0,
+          "box_size": [960, 200],
+          "shadows": [{ "offset": [0, 2], "blur": 12, "color": [0, 0, 0, 0.45] }]
+        }
+      ]
+    },
+    "scene-1": {
+      "duration": 4,
+      "layers": [
+        {
+          "type": "image", "asset": "photo-1", "fit": "cover", "out_point": 2.17,
+          "transform": { "scale": { "keys": [{ "t": 0, "v": [1, 1] }, { "t": 2.17, "v": [1.08, 1.08] }] } },
+          "effects": [{ "type": "color-matrix", "ops": [{ "contrast": 1.06 }, { "saturate": 1.1 }] }]
+        },
+        {
+          "type": "image", "asset": "photo-2", "fit": "cover", "start": 1.83,
+          "transform": { "scale": { "keys": [{ "t": 0, "v": [1.08, 1.08] }, { "t": 2.17, "v": [1, 1] }] } },
+          "effects": [{ "type": "color-matrix", "ops": [{ "contrast": 1.06 }, { "saturate": 1.1 }] }],
+          "transition_in": { "type": "crossfade", "duration": 0.34 }
+        },
+        {
+          "type": "gradient",
+          "gradient": { "kind": "linear", "from": [0, 1100], "to": [0, 1920],
+            "stops": [{ "at": 0, "color": [0, 0, 0, 0] }, { "at": 1, "color": [0, 0, 0, 0.72] }] }
+        },
+        {
+          "type": "composition", "composition": "caption-1",
+          "transform": { "anchor": [0, 1],
+            "position": { "keys": [
+              { "t": 0, "v": [60, 1742], "ease": "out-cubic" }, { "t": 0.56, "v": [60, 1720] },
+              { "t": 3.44, "v": [60, 1720], "ease": "in-cubic" }, { "t": 4, "v": [60, 1710] } ] } },
+          "opacity": { "keys": [
+            { "t": 0, "v": 0, "ease": "out-cubic" }, { "t": 0.56, "v": 1 },
+            { "t": 3.44, "v": 1, "ease": "in-cubic" }, { "t": 4, "v": 0 } ] }
+        }
+      ]
+    },
+    "scene-2": {
+      "duration": 4,
+      "layers": [
+        { "type": "image", "asset": "photo-3", "fit": "cover", "effects": [{ "type": "blur", "radius": 56 }, { "type": "color-matrix", "ops": [{ "brightness": 0.7 }] }] },
+        {
+          "type": "image", "asset": "photo-3", "fit": "contain",
+          "transform": { "anchor": [0.5, 1], "position": [540, 1920],
+            "scale": { "keys": [{ "t": 0, "v": [1, 1] }, { "t": 4, "v": [1.03, 1.03] }] } }
+        },
+        {
+          "type": "text", "start": 0.5, "out_point": 3.2,
+          "transform": { "anchor": [0.5, 0], "position": { "keys": [{ "t": 0, "v": [540, 1508] }, { "t": 0.12, "v": [540, 1500] }] } },
+          "opacity": { "keys": [{ "t": 0, "v": 0 }, { "t": 0.12, "v": 1 }] },
+          "runs": [{ "text": "Carved from a single stack of laminated walnut." }],
+          "font": { "family": "Archivo", "weight": 600 },
+          "size": { "px": 54 },
+          "align": "center",
+          "box_size": [960, 160],
+          "shadows": [{ "offset": [0, 2], "blur": 10, "color": [0, 0, 0, 0.5] }]
+        }
+      ]
+    },
+    "close": {
+      "duration": 2,
+      "background": [0, 0, 0, 1],
+      "layers": [
+        {
+          "type": "text",
+          "transform": { "position": [540, 900] },
+          "opacity": { "keys": [{ "t": 0, "v": 0, "ease": "out-cubic" }, { "t": 0.24, "v": 1 }, { "t": 1.8, "v": 1, "ease": "in-cubic" }, { "t": 2, "v": 0 }] },
+          "runs": [{ "text": "Would you sit in it?" }],
+          "font": { "family": "Archivo", "weight": 800 },
+          "size": { "fit-width": { "max_w": 940, "min": 56, "max": 124 } },
+          "align": "center",
+          "box_size": [940, 300]
+        },
+        {
+          "type": "text",
+          "transform": { "position": [540, 1180] },
+          "opacity": { "keys": [{ "t": 0, "v": 0, "ease": "out-cubic" }, { "t": 0.24, "v": 1 }, { "t": 1.8, "v": 1, "ease": "in-cubic" }, { "t": 2, "v": 0 }] },
+          "runs": [{ "text": "@yourhandle" }],
+          "font": { "family": "Archivo", "weight": 200 },
+          "size": { "px": 44 },
+          "align": "center",
+          "box_size": [940, 60],
+          "fill": { "solid": [1, 1, 1, 0.8] }
+        }
+      ]
+    }
+  },
+  "root": {
+    "duration": 10,
+    "layers": [
+      { "type": "composition", "composition": "scene-1", "start": 0 },
+      { "type": "composition", "composition": "scene-2", "start": 4 },
+      { "type": "composition", "composition": "close", "start": 8 }
+    ]
+  }
+}

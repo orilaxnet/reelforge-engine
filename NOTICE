@@ -1,0 +1,13 @@
+reelforge
+Copyright 2026 The reelforge authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The default build links OpenH264 (Copyright (c) 2013, Cisco Systems; BSD 2-Clause),
+compiled from source by the openh264-sys2 crate, and rav1e (Copyright (c) 2017-2023,
+the rav1e contributors; BSD 2-Clause). Their licence texts ship with those crates.
+Note that OpenH264 built from source does not carry Cisco's H.264 patent licence,
+which covers only Cisco's binary releases.
+
+The optional ffmpeg-pipe backend runs an external `ffmpeg` process and links nothing
+from it.

@@ -1,0 +1,28 @@
+[package]
+name = "reelforge-text"
+description = "reelforge text: fonts, shaping, bidi, line breaking, rasterising into premultiplied plates"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+reelforge-spec.workspace = true
+reelforge-raster.workspace = true
+rustybuzz.workspace = true
+ab_glyph_rasterizer.workspace = true
+tiny-skia.workspace = true
+unicode-bidi.workspace = true
+unicode-linebreak.workspace = true
+unicode-script.workspace = true
+wuff.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+criterion.workspace = true
+tiny-skia = { workspace = true, features = ["png-format"] }
+
+[[bench]]
+name = "text"
+harness = false

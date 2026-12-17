@@ -1,0 +1,25 @@
+[package]
+name = "reelforge-audio"
+description = "reelforge audio: decode, trims, gain envelopes, fades, ducking, resampling, mixdown; ffmpeg AAC encoder"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+reelforge-spec.workspace = true
+reelforge-encode.workspace = true
+reelforge-mux.workspace = true
+rayon.workspace = true
+hound.workspace = true
+claxon.workspace = true
+nanomp3.workspace = true
+rubato.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "mix"
+harness = false

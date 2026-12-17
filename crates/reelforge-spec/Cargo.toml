@@ -1,0 +1,22 @@
+[package]
+name = "reelforge-spec"
+description = "reelforge spec types (serde + JSON schema), the shared Error type"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+thiserror.workspace = true
+serde_path_to_error.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "sample"
+harness = false

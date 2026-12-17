@@ -1,0 +1,24 @@
+[package]
+name = "reelforge-timeline"
+description = "reelforge timeline: composition tree -> per-frame draw lists, the renderer, registries, audio mixdown"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+reelforge-spec.workspace = true
+reelforge-raster.workspace = true
+reelforge-text.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+schemars.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "timeline"
+harness = false

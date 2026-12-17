@@ -1,0 +1,164 @@
+{
+  "schema_version": "0.1",
+  "canvas": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 30,
+    "background": [
+      0.07,
+      0.07,
+      0.08,
+      1
+    ]
+  },
+  "fonts": [
+    {
+      "family": "Archivo",
+      "files": [
+        "../crates/reelforge-text/tests/fixtures/fonts/Archivo-wght.ttf"
+      ]
+    }
+  ],
+  "root": {
+    "duration": 4,
+    "layers": [
+      {
+        "type": "gradient",
+        "gradient": {
+          "kind": "linear",
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            1080,
+            1920
+          ],
+          "stops": [
+            {
+              "at": 0,
+              "color": [
+                0.95,
+                0.42,
+                0.08,
+                1
+              ]
+            },
+            {
+              "at": 1,
+              "color": [
+                0.1,
+                0.12,
+                0.3,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "shape",
+        "shape": {
+          "kind": "ellipse",
+          "rect": [
+            340,
+            560,
+            400,
+            400
+          ]
+        },
+        "fill": {
+          "solid": [
+            1,
+            1,
+            1,
+            0.9
+          ]
+        },
+        "transform": {
+          "anchor": [
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0
+          ],
+          "scale": {
+            "keys": [
+              {
+                "t": 0,
+                "v": [
+                  0.6,
+                  0.6
+                ],
+                "ease": "out-cubic"
+              },
+              {
+                "t": 1.2,
+                "v": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "text",
+        "runs": [
+          {
+            "text": "Hello, reelforge"
+          }
+        ],
+        "font": {
+          "family": "Archivo",
+          "weight": 800
+        },
+        "size": {
+          "px": 96
+        },
+        "align": "center",
+        "fill": {
+          "solid": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "start": 0.6,
+        "in_point": 0.6,
+        "opacity": {
+          "keys": [
+            {
+              "t": 0,
+              "v": 0
+            },
+            {
+              "t": 0.5,
+              "v": 1
+            }
+          ]
+        },
+        "transform": {
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "position": [
+            540,
+            1300
+          ]
+        }
+      }
+    ]
+  },
+  "output": {
+    "video": {
+      "encoder": "openh264",
+      "bitrate": 6000000
+    }
+  }
+}

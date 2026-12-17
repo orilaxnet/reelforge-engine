@@ -1,0 +1,61 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/reelforge-spec",
+    "crates/reelforge-raster",
+    "crates/reelforge-text",
+    "crates/reelforge-timeline",
+    "crates/reelforge-encode",
+    "crates/reelforge-mux",
+    "crates/reelforge-audio",
+    "crates/reelforge-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "Apache-2.0"
+repository = "https://github.com/orilaxnet/reelforge-engine"
+
+# Shared versions: crates say `foo.workspace = true`, so two owners never pin two versions.
+[workspace.dependencies]
+reelforge-spec = { path = "crates/reelforge-spec" }
+reelforge-raster = { path = "crates/reelforge-raster" }
+reelforge-text = { path = "crates/reelforge-text" }
+reelforge-timeline = { path = "crates/reelforge-timeline" }
+reelforge-encode = { path = "crates/reelforge-encode", default-features = false }
+reelforge-mux = { path = "crates/reelforge-mux" }
+reelforge-audio = { path = "crates/reelforge-audio" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+schemars = "1.2.3"
+thiserror = "2"
+rayon = "1.12.0"
+serde_path_to_error = "0.1.20"
+clap = { version = "4", features = ["derive"] }
+# Audio (reelforge-audio). All permissive; symphonia is MPL-2.0 and not used.
+hound = "3.5.1"
+claxon = "0.4.3"
+nanomp3 = "0.2.0"
+rubato = "5.0.1"
+rustybuzz = "0.20.1"
+ab_glyph_rasterizer = "0.1.10"
+tiny-skia = { version = "0.12.0", default-features = false, features = ["std", "simd"] }
+unicode-bidi = "0.3.18"
+unicode-linebreak = "0.1.5"
+unicode-script = "0.5.8"
+wuff = "0.2.9"
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp", "pnm"] }
+moxcms = "0.8"
+fast_image_resize = "6.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 2

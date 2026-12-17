@@ -1,0 +1,7 @@
+Font fixtures, all SIL Open Font License 1.1 (licence text beside each).
+Archivo-wght.ttf     Archivo variable (wght 100-900), Latin subset (Google Fonts, github.com/Omnibus-Type/Archivo).
+Archivo-wght.woff    the same, re-wrapped as WOFF 1 with fontTools.
+archivo-0.woff2      Archivo, Vietnamese unicode-range split, WOFF2 (as served by Google Fonts).
+Vazirmatn-NL-wght.ttf  Vazirmatn v33.003 Non-Latin variable (github.com/rastikerdar/vazirmatn).
+NotoSansSC-subset.otf  Noto Sans SC Regular (CFF), subset with pyftsubset to the test strings.
+pair.ttc             collection of [Vazirmatn-NL-wght, Archivo-wght] built with fontTools.
